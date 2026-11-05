@@ -1,0 +1,17 @@
+# Cloudflare Workers (static assets only, no Worker script). `npx wrangler deploy` runs the build first
+# ([build] below), then uploads dist/. dist/_headers (written by scripts/build.mjs) sets the response headers.
+# Once Shopify is connected (site/shopify/variants.json), the build needs SHOPIFY_STORE_DOMAIN + SHOPIFY_STOREFRONT_TOKEN:
+# Workers & Pages → rosy-by-elmehdi → Settings → Build → Variables and secrets (Text, not Secret: the Storefront
+# token is public and ends up in /_shopify.js).
+name = "rosy-by-elmehdi"
+compatibility_date = "2026-11-01"
+
+[build]
+command = "node scripts/build.mjs"
+
+[assets]
+directory = "./dist"
+# /perky → /perky/ (dist/perky/index.html)
+html_handling = "auto-trailing-slash"
+# unknown paths get dist/404.html with a 404 status
+not_found_handling = "404-page"

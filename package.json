@@ -1,0 +1,14 @@
+{
+  "name": "rosy-by-elmehdi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rosy by El Mehdi: chocolate shop site with Shopify checkout",
+  "author": "El Mehdi Sekrare",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs 5330 dist",
+    "csv": "node scripts/shopify-csv.mjs",
+    "variants": "node scripts/shopify-variants.mjs"
+  }
+}
